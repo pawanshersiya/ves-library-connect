@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allow plain HTTP (cleartext) only for DSpace, which is served
+         over http:// rather than https://. Everything else in the app
+         still requires HTTPS. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">dspace.ves.ac.in</domain>
+    </domain-config>
+</network-security-config>

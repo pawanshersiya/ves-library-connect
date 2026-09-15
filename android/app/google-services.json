@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1057845210966",
+    "project_id": "ves-library-connect",
+    "storage_bucket": "ves-library-connect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1057845210966:android:13b26e9deaf4339cd9b0f7",
+        "android_client_info": {
+          "package_name": "com.example.ves_library_connect"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1057845210966-3no6p4t82kkd8o8c7t6e3mgb02kfpcif.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.ves_library_connect",
+            "certificate_hash": "17226e82f8f7fc3f63fe67913a0bdd0f5f77010d"
+          }
+        },
+        {
+          "client_id": "1057845210966-1s82nvni74a4njsgb5q5urdmekk7qlmm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5P6biTA3kBfvHkxXh08tvMIi65S0it2g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1057845210966-1s82nvni74a4njsgb5q5urdmekk7qlmm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
