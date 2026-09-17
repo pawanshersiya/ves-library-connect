@@ -63,10 +63,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ],
                       ),
-                      child: const Icon(
-                        Icons.menu_book_rounded,
-                        color: AppColors.gold,
-                        size: 34,
+                      child: Image.asset(
+                        'assets/images/ves_logo.png',
+                        width: 15,
+                        height: 15,
+                        fit: BoxFit.contain,
                       ),
                     ),
                     const SizedBox(height: 20),

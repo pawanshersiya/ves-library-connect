@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../services/auth_service.dart';
 import '../theme/app_colors.dart';
+import 'home_screen.dart';
 import 'login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -15,10 +17,17 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     Future.delayed(const Duration(milliseconds: 1600), () {
       if (!mounted) return;
+
+      // Firebase persists the signed-in session across app restarts, so
+      // if there's already a signed-in user, skip straight to Home
+      // instead of showing the login screen again.
+      final isSignedIn = AuthService.instance.isSignedIn;
+      final nextScreen = isSignedIn ? const HomeScreen() : const LoginScreen();
+
       Navigator.of(context).pushReplacement(
         PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 400),
-          pageBuilder: (_, anim, __) => const LoginScreen(),
+          pageBuilder: (_, anim, __) => nextScreen,
           transitionsBuilder: (_, anim, __, child) =>
               FadeTransition(opacity: anim, child: child),
         ),
@@ -55,10 +64,11 @@ class _SplashScreenState extends State<SplashScreen> {
                       color: Colors.white.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(22),
                     ),
-                    child: const Icon(
-                      Icons.menu_book_rounded,
-                      color: AppColors.gold,
-                      size: 38,
+                    child: Image.asset(
+                      'assets/images/ves_logo.png',
+                      width: 38,
+                      height: 38,
+                      fit: BoxFit.contain,
                     ),
                   ),
                   const SizedBox(height: 24),

@@ -29,7 +29,19 @@ class ResourceCard extends StatelessWidget {
                     color: item.iconBackground,
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: Icon(item.icon, color: item.iconColor, size: 22),
+                  child: item.iconAsset != null
+                      ? Padding(
+                    padding: const EdgeInsets.all(6),
+                    child: Image.asset(
+                      item.iconAsset!,
+                      fit: BoxFit.contain,
+                    ),
+                  )
+                      : Icon(
+                    item.icon,
+                    color: item.iconColor,
+                    size: 22,
+                  ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
