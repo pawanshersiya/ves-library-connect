@@ -73,7 +73,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   ),
                   const SizedBox(height: 24),
                   const Text(
-                    'VES Library Connect',
+                    'VES Library Hub',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 26,

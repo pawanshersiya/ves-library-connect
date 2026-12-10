@@ -10,10 +10,11 @@ class AppColors {
   static const Color maroonLight = Color(0xFF8E1B3E);
 
   // Accent
-  static const Color gold = Color(0xFFD3A227);
+  // static const Color gold = Color(0xFFD3A227);
+  static const Color gold = Color(0xFFFCB017);
   static const Color goldSoft = Color(0xFFE7C56A);
 
-  // Neutrals / backgrounds
+  // Neutrals / backgroundsq
   static const Color cream = Color(0xFFFBF1EE);
   static const Color cardWhite = Color(0xFFFFFFFF);
   static const Color pinkTint = Color(0xFFFBE9EA);

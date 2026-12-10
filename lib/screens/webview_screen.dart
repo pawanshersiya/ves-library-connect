@@ -215,37 +215,6 @@ class _WebViewScreenState extends State<WebViewScreen> {
           ],
         ),
       ),
-      // bottomNavigationBar: BottomAppBar(
-      //   color: AppColors.cardWhite,
-      //   height: 52,
-      //   child: Row(
-      //     mainAxisAlignment: MainAxisAlignment.spaceAround,
-      //     children: [
-      //       IconButton(
-      //         icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
-      //         color: (_canGoBack && !_hasError)
-      //             ? AppColors.maroon
-      //             : AppColors.textMuted,
-      //         onPressed:
-      //         (_canGoBack && !_hasError) ? () => _controller?.goBack() : null,
-      //       ),
-      //       IconButton(
-      //         icon: const Icon(Icons.arrow_forward_ios_rounded, size: 18),
-      //         color: (_canGoForward && !_hasError)
-      //             ? AppColors.maroon
-      //             : AppColors.textMuted,
-      //         onPressed: (_canGoForward && !_hasError)
-      //             ? () => _controller?.goForward()
-      //             : null,
-      //       ),
-      //       IconButton(
-      //         icon: const Icon(Icons.home_rounded, size: 20),
-      //         color: AppColors.maroon,
-      //         onPressed: _reload,
-      //       ),
-      //     ],
-      //   ),
-      // ),
     );
   }
 

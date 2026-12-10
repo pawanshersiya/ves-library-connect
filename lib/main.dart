@@ -18,10 +18,11 @@ class VesLibraryConnectApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'VES Library Connect',
+      title: 'VES Library Hub',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       home: const SplashScreen(),
     );
   }
 }
+
