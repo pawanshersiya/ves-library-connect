@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white" alt="Flutter" />
   <img src="https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white" alt="Dart" />
   <img src="https://img.shields.io/badge/Authentication-Firebase-orange?logo=firebase&logoColor=white" alt="Firebase Authentication" />
-  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-blue" alt="Android and iOS" />
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white" alt="Android" />
 </p>
 
 ---
@@ -59,19 +59,15 @@ Add the app demo GIF to `Projectassets/demo/ves_library_connect.gif` to display 
 
 ## 📸 Screenshots
 
-Place the screenshots in `Projectassets/screenshots/` using the filenames below. The images will appear here as soon as you add them.
+Add these six screenshots to `Projectassets/screenshots/` using the filenames below. They will appear here as soon as you add them.
 
-| Home Page | KOHA Web OPAC | DrillBit |
+| Home Page | KOHA Web OPAC | DSpace |
 |---|---|---|
-| ![Home Page](Projectassets/screenshots/homepage.png) | ![KOHA Web OPAC](Projectassets/screenshots/kohoweb-opac.png) | ![DrillBit](Projectassets/screenshots/drillbit.png) |
+| ![Home Page](Projectassets/screenshots/homepage.png) | ![KOHA Web OPAC](Projectassets/screenshots/kohoweb-opac.png) | ![DSpace](Projectassets/screenshots/dspace.png) |
 
-| DSpace | Room Booking | Contact Screen |
+| Room Booking | Contact Screen | Profile Screen |
 |---|---|---|
-| ![DSpace](Projectassets/screenshots/dspace.png) | ![Room Booking](Projectassets/screenshots/roombooking.png) | ![Contact Screen](Projectassets/screenshots/contact-screen.png) |
-
-| Profile Screen |
-|---|
-| ![Profile Screen](Projectassets/screenshots/profile-screen.png) |
+| ![Room Booking](Projectassets/screenshots/roombooking.png) | ![Contact Screen](Projectassets/screenshots/contact-screen.png) | ![Profile Screen](Projectassets/screenshots/profile-screen.png) |
 
 ## 🚀 Getting Started
 
@@ -91,11 +87,11 @@ cd -ves-library-connect
 # Install packages
 flutter pub get
 
-# Launch on a connected device or emulator
+# Launch on a connected Android device or emulator
 flutter run
 ```
 
-Firebase configuration is provided through `lib/firebase_options.dart`. To use a different Firebase project, configure the app with the FlutterFire CLI and enable Google sign-in in Firebase Authentication. For Android OAuth setup, register the app's signing fingerprints in the Firebase project.
+Firebase configuration is provided through `lib/firebase_options.dart`. To use a different Firebase project, configure the app with the FlutterFire CLI and enable Google sign-in in Firebase Authentication. Register the Android app's signing fingerprints in the Firebase project for OAuth setup.
 
 ## 🗂️ Project Structure
 
@@ -114,10 +110,6 @@ Projectassets/
 ├── demo/                        # Demo GIF
 └── screenshots/                 # App screenshots
 ```
-
-## 🖼️ Included Logos
-
-The app logo and service logos are in [`assets/images/`](assets/images/), including VES, KOHA, DrillBit, DSpace, and Room Booking. These are used by the app interface and can also help identify the corresponding screenshot sections.
 
 ## 👨‍💻 Maintainer
 
