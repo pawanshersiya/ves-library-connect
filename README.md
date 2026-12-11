@@ -1,128 +1,128 @@
-# VES Library Connect (Flutter)
+<p align="center">
+  <img src="assets/images/ves_logo.png" alt="VES Library Connect logo" width="110" />
+</p>
 
-A pure-frontend Flutter recreation of the VES Library Connect Figma design:
-Splash → Google Sign-In (via Firebase Authentication) → Home → Contact →
-Profile, with a bottom nav.
+<h1 align="center">VES Library Connect</h1>
 
-**No custom backend.** Sign-in is handled by **Firebase Authentication**
-(Google provider) — Firebase and Google's own servers do the work, there's
-no server of ours in the loop. All resource tiles (MyLoft, N-List,
-DrillBit, etc.) are static UI; hook them up to real destinations whenever
-you're ready.
+<p align="center">
+  A single place for students and staff to access library services, research tools, study-space booking, and library support.
+</p>
 
-The **"Send a Message"** form from the original Contact screen has been
-removed, as requested. The Contact screen ends with the "Open LRC
-Feedback Form" button and social icons.
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white" alt="Flutter" />
+  <img src="https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white" alt="Dart" />
+  <img src="https://img.shields.io/badge/Authentication-Firebase-orange?logo=firebase&logoColor=white" alt="Firebase Authentication" />
+  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS-blue" alt="Android and iOS" />
+</p>
 
-## How sign-in works
+---
 
-1. `google_sign_in` runs the native Google OAuth flow and returns tokens.
-2. Those tokens become a Firebase `AuthCredential`
-   (`GoogleAuthProvider.credential(...)`).
-3. Firebase Auth signs the user in with that credential
-   (`lib/services/auth_service.dart`).
-4. The rest of the app reads the resulting `firebase_auth.User` (name,
-   email, avatar initials) — no local database, no server.
+## ✨ Project Overview
 
-Access stays restricted to `@ves.ac.in` accounts, checked both at the
-Google sign-in step (`hostedDomain`) and again on the Firebase user's
-email as a safety net.
+**VES Library Connect** is a Flutter mobile app that brings the VES library's frequently used digital services together in one easy-to-navigate interface. After signing in with an eligible VES account, users can find library resources, open research platforms, explore room-booking services, and reach library support from the app.
 
-## 1. Install dependencies
+The app is designed to make common library tasks easier to discover on mobile. Its home screen groups services into clear sections, while the Contact and Profile screens provide support links and account-related options.
+
+## ✅ Features
+
+- **VES account sign-in** — Google identity authentication is handled with Firebase Authentication and Google Cloud identity services. Access is limited to VES email accounts (`@ves.ac.in`).
+- **Library home screen** — A welcoming dashboard organizes library links and services into clear sections.
+- **Library catalog access** — Open the KOHA Web OPAC to search the library catalog.
+- **Research resources** — Find services such as DrillBit and DSpace from the same app.
+- **Study-space booking** — Quickly access the Room Booking service.
+- **Library forms and recommendations** — Reach reading recommendations, book suggestions, feedback, and other library forms.
+- **Contact screen** — Find library contact and support options.
+- **Profile screen** — View account information, update the profile photo, and sign out.
+- **Embedded web pages** — Open supported services within the app; services that require a full browser can open externally.
+
+## 🧰 Tech Stack
+
+| Area | Technology |
+|---|---|
+| App framework | Flutter |
+| Language | Dart |
+| Authentication | Firebase Authentication with Google OAuth / Google Cloud identity services |
+| In-app web content | `flutter_inappwebview` |
+| External links | `url_launcher`, `android_intent_plus` |
+| Local preferences and profile photo | `shared_preferences`, `image_picker`, `path_provider` |
+| Typography | `google_fonts` |
+
+## 🎥 Demo
+
+Add the app demo GIF to `Projectassets/demo/ves_library_connect.gif` to display it here.
+
+<p align="center">
+  <img src="Projectassets/demo/ves_library_connect.gif" width="300" alt="VES Library Connect app demo" />
+</p>
+
+---
+
+## 📸 Screenshots
+
+Place the screenshots in `Projectassets/screenshots/` using the filenames below. The images will appear here as soon as you add them.
+
+| Home Page | KOHA Web OPAC | DrillBit |
+|---|---|---|
+| ![Home Page](Projectassets/screenshots/homepage.png) | ![KOHA Web OPAC](Projectassets/screenshots/kohoweb-opac.png) | ![DrillBit](Projectassets/screenshots/drillbit.png) |
+
+| DSpace | Room Booking | Contact Screen |
+|---|---|---|
+| ![DSpace](Projectassets/screenshots/dspace.png) | ![Room Booking](Projectassets/screenshots/roombooking.png) | ![Contact Screen](Projectassets/screenshots/contact-screen.png) |
+
+| Profile Screen |
+|---|
+| ![Profile Screen](Projectassets/screenshots/profile-screen.png) |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Flutter SDK compatible with the project (Dart SDK `>=3.3.0 <4.0.0`)
+- Android Studio or VS Code with the Flutter and Dart extensions
+- A configured Firebase project with Google as an enabled sign-in provider
+
+### Run the app
 
 ```bash
+# Clone the repository
+git clone https://github.com/pawanshersiya/-ves-library-connect.git
+cd -ves-library-connect
+
+# Install packages
 flutter pub get
-```
 
-## 2. Create a Firebase project & configure the app
-
-1. Go to the [Firebase Console](https://console.firebase.google.com/),
-   create a new project (or reuse an existing Google Cloud project tied
-   to VES).
-2. Install the FlutterFire CLI if you haven't already:
-   ```bash
-   dart pub global activate flutterfire_cli
-   ```
-3. From the project root, run:
-   ```bash
-   flutterfire configure
-   ```
-   Select your Firebase project and the platforms you want (Android,
-   iOS, Web, macOS). This **overwrites** the placeholder
-   `lib/firebase_options.dart` in this project with your real config —
-   you must do this before running the app.
-4. In the Firebase Console, go to **Authentication → Sign-in method** and
-   **enable the Google provider**.
-
-## 3. Platform-specific Google Sign-In setup
-
-### Android
-1. In the Firebase Console → Project settings → your Android app, add
-   your debug/release **SHA-1** (and SHA-256) fingerprints:
-   ```bash
-   cd android && ./gradlew signingReport
-   ```
-2. Re-download `google-services.json` after adding fingerprints and
-   place it in `android/app/` (FlutterFire CLI usually does this for
-   you, but re-download after adding SHA fingerprints).
-3. Ensure `android/build.gradle` and `android/app/build.gradle` apply the
-   Google Services Gradle plugin (FlutterFire CLI sets this up
-   automatically).
-
-### iOS
-1. `GoogleService-Info.plist` should already be placed in `ios/Runner/`
-   by `flutterfire configure`.
-2. Add the `REVERSED_CLIENT_ID` (found in that plist) as a URL scheme in
-   `ios/Runner/Info.plist` under `CFBundleURLTypes`.
-
-### Web (if you build for web)
-`flutterfire configure` adds the web config automatically. Make sure the
-authorized domain (e.g. `localhost` during dev, your real domain in
-production) is listed under **Authentication → Settings → Authorized
-domains** in the Firebase Console.
-
-## 4. Run
-
-```bash
+# Launch on a connected device or emulator
 flutter run
 ```
 
-## Troubleshooting: Gradle sync / "Could not install Gradle distribution"
+Firebase configuration is provided through `lib/firebase_options.dart`. To use a different Firebase project, configure the app with the FlutterFire CLI and enable Google sign-in in Firebase Authentication. For Android OAuth setup, register the app's signing fingerprints in the Firebase project.
 
-If Android Studio fails to sync with something like:
-```
-Could not install Gradle distribution from '...gradle-9.0-milestone-1-bin.zip'.
-Reason: java.net.SocketTimeoutException: Read timed out
-```
-this is a network/tooling issue, not a code issue:
-- Retry the sync (temporary network hiccups are common).
-- Pin to a stable Gradle version in
-  `android/gradle/wrapper/gradle-wrapper.properties`:
-  ```properties
-  distributionUrl=https\://services.gradle.org/distributions/gradle-8.9-bin.zip
-  ```
-- If behind a proxy/VPN, configure it in Android Studio's HTTP Proxy
-  settings, or disable the VPN temporarily.
+## 🗂️ Project Structure
 
-## Project structure
-
-```
+```text
 lib/
-  main.dart               # Initializes Firebase, then runs the app
-  firebase_options.dart   # PLACEHOLDER — replace via `flutterfire configure`
-  theme/                  # colors + ThemeData
-  models/                 # ResourceItem model
-  services/               # AuthService (Firebase Auth + Google Sign-In)
-  screens/                # splash, login, home, contact, profile
-  widgets/                # resource card, section label, bottom nav
+├── main.dart                    # App startup and Firebase initialization
+├── firebase_options.dart        # Firebase platform configuration
+├── models/                      # Library resource data model
+├── screens/                     # Login, home, contact, profile, and web views
+├── services/                    # Authentication and profile-photo helpers
+├── theme/                       # Shared colors and app styling
+└── widgets/                     # Reusable cards, avatar, and navigation
+
+assets/images/                   # App and library-service logos
+Projectassets/
+├── demo/                        # Demo GIF
+└── screenshots/                 # App screenshots
 ```
 
-## Notes
+## 🖼️ Included Logos
 
-- Department and Student ID on the Profile screen are placeholder values
-  (`BE Computer Engineering` / `VES2021CS087`) since there's no backend —
-  swap `_ProfileField` values in `profile_screen.dart` for real data
-  whenever you wire one up (e.g. Firestore, if you want to add it later).
-- Resource tiles on Home currently show a "coming soon" snackbar when
-  tapped — replace `_openPlaceholder` calls with real navigation/URLs as
-  needed.
+The app logo and service logos are in [`assets/images/`](assets/images/), including VES, KOHA, DrillBit, DSpace, and Room Booking. These are used by the app interface and can also help identify the corresponding screenshot sections.
+
+## 👨‍💻 Maintainer
+
+**Pawan Shersiya**
+
+[![GitHub](https://img.shields.io/badge/GitHub-pawan--shersiya-181717?logo=github)](https://github.com/pawanshersiya)
+
+---
