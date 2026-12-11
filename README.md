@@ -49,7 +49,6 @@ The app is designed to make common library tasks easier to discover on mobile. I
 
 ## 🎥 Demo
 
-Add the app demo GIF to `Projectassets/demo/ves_library_connect.gif` to display it here.
 
 <p align="center">
   <img src="Projectassets/demo/ves_library_connect.gif" width="300" alt="VES Library Connect app demo" />
@@ -59,7 +58,6 @@ Add the app demo GIF to `Projectassets/demo/ves_library_connect.gif` to display 
 
 ## 📸 Screenshots
 
-Add these six screenshots to `Projectassets/screenshots/` using the filenames below. They will appear here as soon as you add them.
 
 | Home Page | KOHA Web OPAC | DSpace |
 |---|---|---|
